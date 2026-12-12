@@ -1,0 +1,92 @@
+# DiscordLink configuration.
+# Changes to the database and discord sections apply after a server restart; the rest after /discord reload.
+
+database:
+  # sqlite (a file in the plugin folder) or mysql
+  type: sqlite
+  sqlite:
+    file: linkdata.db
+  mysql:
+    host: localhost
+    port: 3306
+    database: discordlink
+    username: discordlink
+    password: ""
+    use-ssl: true
+    # Extra JDBC parameters, for example: useUnicode=true&characterEncoding=utf8
+    properties: ""
+
+discord:
+  # Bot token from https://discord.com/developers/applications. Keep it secret.
+  # The DISCORDLINK_BOT_TOKEN environment variable, when set, is used instead.
+  bot-token: ""
+  # Right-click your server in Discord (developer mode on) and choose Copy Server ID.
+  guild-id: ""
+  # Optional: role given to members once they link. The bot's role must be above it.
+  verified-role-id: ""
+  # Optional: invite link shown in game.
+  invite-url: ""
+  # Add the Minecraft name to the member's nickname, like "Nick (Steve)".
+  nickname-sync: true
+  # DM the member a confirmation (and the welcome message below) after linking.
+  dm-on-link: true
+
+link:
+  code-length: 6
+  code-expiry-minutes: 5
+  # Asking again while a code is still valid shows the same code. After it expires, a new one
+  # is issued once this many seconds have passed since the previous one was issued.
+  new-code-cooldown-seconds: 30
+  # Wrong codes a Discord user may enter within the window before /link is paused for them.
+  max-failed-attempts: 5
+  failed-attempt-window-minutes: 15
+
+broadcast:
+  # dm: DM every linked member who turned notifications on
+  # channel: post in channel-id, pinging ping-role-id if set
+  # both: do both
+  mode: dm
+  channel-id: ""
+  ping-role-id: ""
+  # Whether newly linked members receive announcement DMs before running /notifications.
+  notifications-default: false
+
+branding:
+  # Used in embed footers and titles.
+  name: "Minecraft Server"
+  color: "#00C2FF"
+  broadcast-title: "Announcement"
+
+# DM sent when another plugin calls DiscordLinkAPI.notifyPunishment or staff run /discord notifypunish.
+# It is only a notice: DiscordLink never bans or mutes anyone.
+punishment:
+  dm-enabled: true
+  message: "You received a punishment on our server for: %category%\nTime: %time%"
+
+# Second DM after linking. Field values support Discord markdown, e.g. [example.com](https://example.com).
+welcome-message:
+  enabled: true
+  title: "Welcome!"
+  description: "Your accounts are linked. Here is everything you need to get started."
+  fields: []
+  #  - name: "Website"
+  #    value: "[example.com](https://example.com)"
+  #  - name: "Server address"
+  #    value: "`play.example.com`"
+  #    inline: true
+
+messages:
+  already-linked: "&cYou are already linked to &f%discord_username%&c."
+  not-linked: "&cYou are not linked to a Discord account."
+  link-generated: "&aYour link code is &e%code%&a. It expires in &e%minutes% minute(s)&a."
+  link-instructions: "&7Run &f/link %code% &7in our Discord server to finish linking."
+  link-cooldown: "&cPlease wait &e%time% &cbefore asking for a new code."
+  unlink-success: "&aYour Discord account has been unlinked."
+  status-linked: "&aLinked to &f%discord_username%&a."
+  status-not-linked: "&7Not linked. Run &f/link &7to get started."
+  gui-title: "Link your Discord account"
+  no-permission: "&cYou do not have permission to do that."
+  player-not-found: "&cThat player could not be found."
+  players-only: "&cThis command can only be used in game."
+  bot-offline: "&cThe Discord bot is not connected."
+  error: "&cSomething went wrong. Please try again later."

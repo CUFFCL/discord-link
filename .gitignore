@@ -1,0 +1,39 @@
+# Build output
+target/
+dependency-reduced-pom.xml
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# VS Code
+.vscode/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# A local test server; its config.yml may contain a bot token
+server/
+plugins/
+world/
+world_nether/
+world_the_end/
+logs/
+*.log
+
+# Local config overrides
+*local*.yml
+*.env
+secrets.yml
+
+# Local tooling
+.claude/
+CLAUDE.md
+AGENTS.md

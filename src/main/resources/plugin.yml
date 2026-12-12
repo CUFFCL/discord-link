@@ -1,0 +1,50 @@
+name: DiscordLink
+version: '${project.version}'
+main: com.cuffcl.discordlink.DiscordLinkPlugin
+api-version: '1.20'
+author: CUFFCL
+description: Link Minecraft and Discord accounts through an embedded Discord bot.
+softdepend: [Vault, floodgate]
+
+commands:
+  discord:
+    description: Link, check or remove your Discord link; staff subcommands for announcements and reloads.
+    usage: /discord <link|status|unlink|broadcast|reload|notifypunish>
+  link:
+    description: Get a code to link your Discord account.
+    usage: /link
+  unlink:
+    description: Remove your Discord link.
+    usage: /unlink
+  profile:
+    description: Show your or another player's profile.
+    usage: /profile [player]
+    aliases: [stats]
+  discordbroadcast:
+    description: Send an announcement to Discord.
+    usage: /discordbroadcast <message>
+
+permissions:
+  discordlink.use:
+    description: Link, unlink and check your own account and profile.
+    default: true
+  discordlink.profile.others:
+    description: View another player's profile.
+    default: op
+  discordlink.admin:
+    description: All staff permissions.
+    default: op
+    children:
+      discordlink.admin.broadcast: true
+      discordlink.admin.reload: true
+      discordlink.admin.punish: true
+      discordlink.profile.others: true
+  discordlink.admin.broadcast:
+    description: Send announcements to Discord.
+    default: op
+  discordlink.admin.reload:
+    description: Reload config.yml.
+    default: op
+  discordlink.admin.punish:
+    description: Send a punishment notice with /discord notifypunish.
+    default: op
